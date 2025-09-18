@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.temporal.ChronoField;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 @RequestMapping("/export")
@@ -17,8 +20,7 @@ public class ExportController {
 
     @GetMapping("/exportWorld")
     public void exportWorld(Integer id, HttpServletResponse response) throws IOException {
-        ProjectMonthReport projectMonthReport = new ProjectMonthReport();
-        projectMonthReport = projectMonthReport.builder().id(id)
+        ProjectMonthReport projectMonthReport = ProjectMonthReport.builder().id(id)
                 .projectName("1222")
                 .constructionMileage("23")
                 .date("2023kasdnk")
@@ -44,10 +46,23 @@ public class ExportController {
         map.put("exploitationList", exploitationList);
         map.put("pipelineRelocationList", list);
         map.put("constructionProgressList", new ArrayList<>());
-        map.put("constructionProgressList", new ArrayList<>());
-        map.put("constructionProgressList", new ArrayList<>());
-
+        // Remove duplicate constructionProgressList entries and fix array initialization
+        //map.put("constructionProgressList", new ArrayList<>());
+        int a = Arrays.stream(new int[0]).sum();
         freemarkerUtil.createFreemarkerDoc(map, response, "projectReport.ftl");
     }
-
+public static void main(String[] args) {
+    // 计算项目截止日期（排除周末）
+    LocalDate start = LocalDate.of(2023, 8, 1);
+    LocalDate deadline = start.plusDays(10)
+            .with(temporal -> {
+                int dayOfWeek = temporal.get(ChronoField.DAY_OF_WEEK);
+                if (dayOfWeek == 6)
+                    return temporal.plus(2, ChronoUnit.DAYS); // 周六+2天
+                if (dayOfWeek == 7)
+                    return temporal.plus(1, ChronoUnit.DAYS); // 周日+1天
+                return temporal;
+            });
+            System.out.println(deadline);
+}
 }
