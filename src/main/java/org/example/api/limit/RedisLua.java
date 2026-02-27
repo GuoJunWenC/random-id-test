@@ -26,9 +26,9 @@ public class RedisLua {
 
         String key = "ip:" + System.currentTimeMillis() / 1000; // 当前秒
         String limit = "5"; // 最大限制
-        List<String> keys = new ArrayList<String>();
+        List<String> keys = new ArrayList<>();
         keys.add(key);
-        List<String> args = new ArrayList<String>();
+        List<String> args = new ArrayList<>();
         args.add(limit);
         Long result = (Long) (jedis.eval(luaScript, keys, args)); // 执行lua脚本，传入参数
         return result != 0;

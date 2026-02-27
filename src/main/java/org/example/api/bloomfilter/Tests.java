@@ -27,12 +27,9 @@ public class Tests {
 
     public static void main(String[] args) {
         for (int i = 0; i < 10000000; i++) {
-            filter.put(i );
+            filter.put(i);
         }
-
-        filter.put(2);
-        filter.put(3);
-        filter.put(4);
-        System.out.println(filter.mightContain(100000000));;
+        System.out.println(filter.mightContain(1000000));
+        ;
     }
 }

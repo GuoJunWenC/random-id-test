@@ -109,7 +109,7 @@ public class ShpExporter {
     // 写入 .cpg 文件
     public static void writeCpgFile(String shpFilePath, String charset) throws IOException {
         String cpgPath = shpFilePath.substring(0, shpFilePath.lastIndexOf('.')) + ".CPG";
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(cpgPath), StandardCharsets.UTF_8)) {
+        try (Writer writer = new OutputStreamWriter(Files.newOutputStream(Paths.get(cpgPath)), StandardCharsets.UTF_8)) {
             writer.write(charset);
         }
     }
@@ -118,7 +118,7 @@ public class ShpExporter {
     public static void writePrjFile(String shpFilePath) throws IOException {
         String prjPath = shpFilePath.substring(0, shpFilePath.lastIndexOf('.')) + ".prj";
 
-        try (Writer writer = new OutputStreamWriter(new FileOutputStream(prjPath), StandardCharsets.UTF_8)) {
+        try (Writer writer = new OutputStreamWriter(Files.newOutputStream(Paths.get(prjPath)), StandardCharsets.UTF_8)) {
             writer.write(esriWkt);
         }
     }
@@ -141,7 +141,7 @@ public class ShpExporter {
     // 压缩shp相关文件为zip
     public static void zipShapefile(String shpDir, String shpName, String zipPath) throws IOException {
         String[] exts = {".shp", ".shx", ".dbf", ".prj", ".cpg", ".sbn", ".sbx"};
-        try (ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(zipPath))) {
+        try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(Paths.get(zipPath)))) {
             for (String ext : exts) {
                 Path filePath = Paths.get(shpDir, shpName + ext);
                 if (Files.exists(filePath)) {

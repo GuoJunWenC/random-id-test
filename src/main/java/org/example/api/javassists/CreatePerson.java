@@ -2,6 +2,13 @@ package org.example.api.javassists;
 
 import javassist.*;
 
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 public class CreatePerson {
     /**
      * 创建一个Person 对象
@@ -47,10 +54,14 @@ public class CreatePerson {
     }
 
     public static void main(String[] args) {
-        try {
-            createPseson();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        List<LocalDate> monthByInterval = getMonthByInterval(LocalDate.of(2026, 1, 1), LocalDate.now());
+        System.out.println(monthByInterval);
+    }
+    public static List<LocalDate> getMonthByInterval(LocalDate startDate, LocalDate endDate) {
+        List<LocalDate> list = new ArrayList<>();
+        long distance = ChronoUnit.MONTHS.between(startDate, endDate);
+        Stream.iterate(startDate, d -> d.plusMonths(1)).filter(s->s.getYear()>2020).limit(50000L)
+               .forEach(list::add);
+        return list;
     }
 }

@@ -3,6 +3,7 @@ package org.example.api.threads.sequentialprinting;
 import jodd.util.ThreadUtil;
 import org.assertj.core.util.DateUtil;
 
+import java.time.LocalDateTime;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
@@ -66,21 +67,21 @@ public class ABCLockCondition {
     public static void main(String[] args) {
         // T1
         CompletableFuture<Void> futureT1 = CompletableFuture.runAsync(() -> {
-            System.out.println("T1 is executing. Current time：" + DateUtil.now());
+            System.out.println("T1 is executing. Current time：" + LocalDateTime.now());
             // 模拟耗时操作
-            ThreadUtil.sleep(1000);
+            ThreadUtil.sleep(10000);
         });
         // T2
         CompletableFuture<Void> futureT2 = CompletableFuture.runAsync(() -> {
-            System.out.println("T2 is executing. Current time：" + DateUtil.now());
-            ThreadUtil.sleep(1000);
+            System.out.println("T2 is executing. Current time：" + LocalDateTime.now());
+            ThreadUtil.sleep(10000);
         });
 
         // 使用allOf()方法合并T1和T2的CompletableFuture，等待它们都完成
         CompletableFuture<Void> bothCompleted = CompletableFuture.allOf(futureT1, futureT2);
         // 当T1和T2都完成后，执行T3
-        bothCompleted.thenRunAsync(() -> System.out.println("T3 is executing after T1 and T2 have completed.Current time：" + DateUtil.now()));
+        bothCompleted.thenRunAsync(() -> System.out.println("T3 is executing after T1 and T2 have completed.Current time：" + LocalDateTime.now()));
         // 等待所有任务完成，验证效果
-        ThreadUtil.sleep(3000);
+        ThreadUtil.sleep(30000);
     }
 }

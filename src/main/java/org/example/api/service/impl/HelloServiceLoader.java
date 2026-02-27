@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.ServiceLoader;
 
 public class HelloServiceLoader {
-    public static void main(String[] args) {
+   public static void main(String[] args) {
         // jdk原生api 使用SPI机制动态加载HelloService实现类
         ServiceLoader<HelloService> loader = ServiceLoader.load(HelloService.class);
         // 遍历所有实现类并调用sayHello方法

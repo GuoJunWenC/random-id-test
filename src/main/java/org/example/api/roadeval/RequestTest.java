@@ -22,7 +22,7 @@ public class RequestTest {
         in.hengxianglixishu = 45;
         in.gouzaoshendu = 10;
         in.roadType = "高速公路";
-        in.pciMethod = "规范方法";
+        in.pciMethod = "结构/材料评估法";
 
         RoadEvaluator evaluator = new RoadEvaluator();
         RoadFullResult r = evaluator.evaluateAll(in);

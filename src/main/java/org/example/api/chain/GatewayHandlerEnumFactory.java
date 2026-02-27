@@ -1,7 +1,7 @@
 package org.example.api.chain;
 
 public class GatewayHandlerEnumFactory {
-    private static GatewayDao gatewayDao = new GatewayImpl();
+    private static final GatewayDao gatewayDao = new GatewayImpl();
 
     // 提供静态方法，获取第一个handler
     public static GatewayHandler getFirstGatewayHandler() {
